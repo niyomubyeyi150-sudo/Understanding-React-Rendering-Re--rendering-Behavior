@@ -1,4 +1,6 @@
 
+import { Link } from "react-router-dom";
+
 import {
   BookOpen,
   Eye,
@@ -13,6 +15,10 @@ import {
   Activity,
 } from "lucide-react";
 
+// ==========================================
+// ASSIGNMENT DATA
+// ==========================================
+
 const assignmentParts = [
   {
     letter: "A",
@@ -20,7 +26,7 @@ const assignmentParts = [
     description: "Understand React's trigger, render, and commit phases.",
     duration: 10,
     icon: BookOpen,
-    href: "#part-a",
+    href: "/explain",
   },
   {
     letter: "B",
@@ -28,7 +34,7 @@ const assignmentParts = [
     description: "Run experiments and observe component rendering.",
     duration: 15,
     icon: Eye,
-    href: "#part-b",
+    href: "/observe",
   },
   {
     letter: "C",
@@ -36,7 +42,7 @@ const assignmentParts = [
     description: "Discover how React preserves and resets component state.",
     duration: 15,
     icon: RefreshCw,
-    href: "#part-c",
+    href: "/preserve-reset",
   },
   {
     letter: "D",
@@ -44,7 +50,7 @@ const assignmentParts = [
     description: "Compare rendering behavior using React.memo.",
     duration: 15,
     icon: Zap,
-    href: "#part-d",
+    href: "/reduce-work",
   },
   {
     letter: "E",
@@ -52,7 +58,7 @@ const assignmentParts = [
     description: "Create reusable ContactCard and ContactList components.",
     duration: 25,
     icon: Users,
-    href: "#part-e",
+    href: "/build",
   },
   {
     letter: "F",
@@ -60,9 +66,13 @@ const assignmentParts = [
     description: "Use React DevTools Profiler to investigate renders.",
     duration: 10,
     icon: ChartNoAxesCombined,
-    href: "#part-f",
+    href: "/profiler",
   },
 ];
+
+// ==========================================
+// HOME PAGE
+// ==========================================
 
 function HomePage() {
   const totalDuration = assignmentParts.reduce(
@@ -70,12 +80,33 @@ function HomePage() {
     0
   );
 
+  const learningStages = [
+    {
+      title: "Understand",
+      description: "Learn how rendering works.",
+      number: "01–02",
+    },
+    {
+      title: "Investigate",
+      description: "Explore state and rendering behavior.",
+      number: "03–04",
+    },
+    {
+      title: "Build and analyze",
+      description: "Create components and profile renders.",
+      number: "05–06",
+    },
+  ];
+
   return (
     <div
       id="home"
-      className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 lg:px-10"
+      className="mx-auto w-full max-w-[1500px] px-5 py-8 sm:px-8 lg:px-10"
     >
-      {/* DASHBOARD HEADING */}
+      {/* ======================================
+          DASHBOARD HEADING
+      ====================================== */}
+
       <section className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[2px] text-[#8068d9]">
@@ -101,6 +132,7 @@ function HomePage() {
             <p className="text-xs font-bold text-gray-400">
               PROJECT STATUS
             </p>
+
             <p className="mt-1 text-sm font-extrabold text-[#25243a]">
               Learning in progress
             </p>
@@ -108,13 +140,20 @@ function HomePage() {
         </div>
       </section>
 
-      {/* STATISTICS CARDS */}
+      {/* ======================================
+          STATISTICS CARDS
+      ====================================== */}
+
       <section className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+
+        {/* TOTAL DURATION */}
+
         <div className="rounded-2xl border border-[#e9e6f0] bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-gray-500">
               Total duration
             </span>
+
             <Clock3 size={19} className="text-[#8068d9]" />
           </div>
 
@@ -122,6 +161,7 @@ function HomePage() {
             <h2 className="text-3xl font-extrabold text-[#25243a]">
               {totalDuration}
             </h2>
+
             <span className="mb-1 text-sm font-semibold text-gray-400">
               minutes
             </span>
@@ -132,11 +172,14 @@ function HomePage() {
           </p>
         </div>
 
+        {/* ASSIGNMENT PARTS */}
+
         <div className="rounded-2xl border border-[#e9e6f0] bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-gray-500">
               Assignment parts
             </span>
+
             <BookOpen size={19} className="text-[#8068d9]" />
           </div>
 
@@ -144,6 +187,7 @@ function HomePage() {
             <h2 className="text-3xl font-extrabold text-[#25243a]">
               06
             </h2>
+
             <span className="mb-1 text-sm font-semibold text-gray-400">
               compulsory
             </span>
@@ -154,11 +198,14 @@ function HomePage() {
           </p>
         </div>
 
+        {/* COMPLETED PARTS */}
+
         <div className="rounded-2xl border border-[#e9e6f0] bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-gray-500">
               Completed parts
             </span>
+
             <CheckCircle2 size={19} className="text-[#8068d9]" />
           </div>
 
@@ -166,6 +213,7 @@ function HomePage() {
             <h2 className="text-3xl font-extrabold text-[#25243a]">
               0/6
             </h2>
+
             <span className="mb-1 text-sm font-semibold text-gray-400">
               completed
             </span>
@@ -176,11 +224,14 @@ function HomePage() {
           </p>
         </div>
 
+        {/* PRACTICAL ACTIVITY */}
+
         <div className="rounded-2xl border border-[#e9e6f0] bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-gray-500">
               Practical activity
             </span>
+
             <TrendingUp size={19} className="text-[#8068d9]" />
           </div>
 
@@ -188,6 +239,7 @@ function HomePage() {
             <h2 className="text-3xl font-extrabold text-[#25243a]">
               25
             </h2>
+
             <span className="mb-1 text-sm font-semibold text-gray-400">
               minutes
             </span>
@@ -199,9 +251,14 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ANALYTICS */}
+      {/* ======================================
+          ANALYTICS SECTION
+      ====================================== */}
+
       <section className="mt-8 grid gap-6 xl:grid-cols-[1.5fr_0.8fr]">
-        {/* TIME DISTRIBUTION CHART */}
+
+        {/* TIME DISTRIBUTION */}
+
         <div className="rounded-2xl border border-[#e9e6f0] bg-white p-5 sm:p-7">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -219,7 +276,7 @@ function HomePage() {
             </div>
 
             <span className="rounded-lg bg-[#f1edfc] px-3 py-2 text-xs font-bold text-[#7158d9]">
-              90 MIN TOTAL
+              {totalDuration} MIN TOTAL
             </span>
           </div>
 
@@ -277,7 +334,8 @@ function HomePage() {
           </div>
         </div>
 
-        {/* OVERVIEW PANEL */}
+        {/* LEARNING OVERVIEW */}
+
         <div className="flex flex-col rounded-2xl border border-[#e9e6f0] bg-white p-6 sm:p-7">
           <p className="text-xs font-bold uppercase tracking-wider text-[#8068d9]">
             Learning overview
@@ -293,23 +351,7 @@ function HomePage() {
           </p>
 
           <div className="mt-7 flex-1 space-y-4">
-            {[
-              {
-                title: "Understand",
-                description: "Learn how rendering works.",
-                number: "01–02",
-              },
-              {
-                title: "Investigate",
-                description: "Explore state and rendering behavior.",
-                number: "03–04",
-              },
-              {
-                title: "Build and analyze",
-                description: "Create components and profile renders.",
-                number: "05–06",
-              },
-            ].map((item) => (
+            {learningStages.map((item) => (
               <div
                 key={item.number}
                 className="flex gap-4 border-b border-[#f0eef5] pb-4 last:border-0"
@@ -322,6 +364,7 @@ function HomePage() {
                   <h3 className="text-sm font-extrabold text-[#39374b]">
                     {item.title}
                   </h3>
+
                   <p className="mt-1 text-xs leading-5 text-gray-400">
                     {item.description}
                   </p>
@@ -340,8 +383,14 @@ function HomePage() {
         </div>
       </section>
 
-      {/* ASSIGNMENT ROADMAP */}
-      <section id="assignment" className="mt-12 scroll-mt-28">
+      {/* ======================================
+          ASSIGNMENT ROADMAP
+      ====================================== */}
+
+      <section
+        id="assignment"
+        className="mt-12 scroll-mt-28"
+      >
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-extrabold tracking-[2px] text-[#7158d9]">
@@ -362,15 +411,18 @@ function HomePage() {
           </span>
         </div>
 
+        {/* CLICKABLE ASSIGNMENT CARDS */}
+
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {assignmentParts.map((part) => {
             const Icon = part.icon;
 
             return (
-              <a
+              <Link
                 key={part.letter}
-                href={part.href}
-                className="group rounded-2xl border border-[#e9e6f0] bg-white p-6 transition hover:-translate-y-1 hover:border-[#c9bdf0] hover:shadow-lg hover:shadow-purple-100/50"
+                to={part.href}
+                className="group block rounded-2xl border border-[#e9e6f0] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-[#c9bdf0] hover:shadow-lg hover:shadow-purple-100/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7158d9] focus-visible:ring-offset-2"
+                aria-label={`Open Part ${part.letter}: ${part.title}`}
               >
                 <div className="flex items-start justify-between">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f1edfc] text-[#7158d9] transition group-hover:bg-[#7158d9] group-hover:text-white">
@@ -391,20 +443,32 @@ function HomePage() {
 
                   <ArrowUpRight
                     size={17}
-                    className="text-gray-300 transition group-hover:text-[#7158d9]"
+                    className="text-gray-300 transition group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#7158d9]"
                   />
                 </h3>
 
                 <p className="mt-3 text-sm leading-6 text-gray-500">
                   {part.description}
                 </p>
-              </a>
+
+                <div className="mt-5 border-t border-[#f0eef5] pt-4">
+                  <span className="text-xs font-bold text-[#7158d9]">
+                    Open activity
+                    <span className="ml-2 transition group-hover:ml-3">
+                      →
+                    </span>
+                  </span>
+                </div>
+              </Link>
             );
           })}
         </div>
       </section>
 
-      {/* FOOTER NOTE */}
+      {/* ======================================
+          FOOTER NOTE
+      ====================================== */}
+
       <section className="mt-10 flex flex-col gap-3 rounded-2xl bg-[#242332] p-6 text-white sm:flex-row sm:items-center">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
           <ChartNoAxesCombined size={21} />

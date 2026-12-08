@@ -7,13 +7,11 @@ function AppLayout({ children }) {
     <div className="min-h-screen bg-[#f7f7fb] text-[#25243a]">
       <Header />
 
-      <div className="flex min-h-[calc(100vh-73px)]">
-        <Sidebar />
+      <Sidebar />
 
-        <main className="min-w-0 flex-1">
-          {children}
-        </main>
-      </div>
+      <main className="min-h-[calc(100vh-73px)] min-w-0 lg:ml-[76px]">
+        {children}
+      </main>
     </div>
   );
 }
